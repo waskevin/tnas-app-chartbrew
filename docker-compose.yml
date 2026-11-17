@@ -1,0 +1,9 @@
+services:
+  chartbrew:
+    image: 
+elestio/chartbrew
+:
+v2.10.0
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
