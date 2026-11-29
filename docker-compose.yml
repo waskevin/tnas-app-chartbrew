@@ -1,6 +1,60 @@
 services:
-  chartbrew:
-    image: elestio/chartbrew:v2.10.0
+  db:
+    image: postgres:16
     restart: unless-stopped
     environment:
+      POSTGRES_DB: ${CB_DB_NAME:-chartbrew}
+      POSTGRES_USER: ${CB_DB_USERNAME:-chartbrew}
+      POSTGRES_PASSWORD: ${CB_DB_PASSWORD:-chartbrew-local-db}
+    volumes:
+      - /data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CB_DB_USERNAME:-chartbrew} -d ${CB_DB_NAME:-chartbrew}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --requirepass \"$${CB_REDIS_PASSWORD:-chartbrew-local-redis}\""]
+    environment:
+      CB_REDIS_PASSWORD: ${CB_REDIS_PASSWORD:-chartbrew-local-redis}
+    volumes:
+      - /data/redis:/data
+
+  chartbrew:
+    image: razvanilin/chartbrew:6.0.1
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "10063:4018"
+      - "10064:4019"
+    environment:
       TZ: Asia/Shanghai
+      CB_ENCRYPTION_KEY: ${CB_ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+      CB_BULLMQ_USERNAME: ${CB_BULLMQ_USERNAME:-chartbrew}
+      CB_BULLMQ_PASSWORD: ${CB_BULLMQ_PASSWORD:-chartbrew-local-queue}
+      CB_API_HOST: 0.0.0.0
+      CB_API_PORT: 4019
+      CB_DB_HOST: db
+      CB_DB_PORT: 5432
+      CB_DB_NAME: ${CB_DB_NAME:-chartbrew}
+      CB_DB_USERNAME: ${CB_DB_USERNAME:-chartbrew}
+      CB_DB_PASSWORD: ${CB_DB_PASSWORD:-chartbrew-local-db}
+      CB_REDIS_HOST: redis
+      CB_REDIS_PORT: 6379
+      CB_REDIS_PASSWORD: ${CB_REDIS_PASSWORD:-chartbrew-local-redis}
+      VITE_APP_CLIENT_HOST: ${CB_PUBLIC_HOST:-http://localhost:10063}
+      VITE_APP_CLIENT_PORT: 4018
+      VITE_APP_API_HOST: ${CB_PUBLIC_API_HOST:-http://localhost:10064}
+      VITE_APP_API_PORT: 4019
+
+x-app-meta:
+  web:
+    port: 10063
+    protocol: http

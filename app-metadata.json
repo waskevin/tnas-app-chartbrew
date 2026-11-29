@@ -1,13 +1,13 @@
 {
   "name": "Chartbrew",
   "source": "https://chartbrew.com",
-  "docker_image": "elestio/chartbrew:v2.10.0",
-  "version": "v2.10.0",
+  "docker_image": "razvanilin/chartbrew:6.0.1",
+  "version": "6.0.1",
   "repository": "https://github.com/waskevin/tnas-app-chartbrew",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "Chartbrew container application prepared for TerraMaster TOS",
+  "description": "Chartbrew is a self-hosted reporting platform for building and sharing live dashboards from APIs, SQL and NoSQL databases, with charts, query editing, scheduling and embeddable views.",
   "submission_status": "not_submitted"
 }
