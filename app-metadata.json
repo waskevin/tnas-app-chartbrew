@@ -9,5 +9,5 @@
     "linux/arm64"
   ],
   "description": "Chartbrew is a self-hosted reporting platform for building and sharing live dashboards from APIs, SQL and NoSQL databases, with charts, query editing, scheduling and embeddable views.",
-  "submission_status": "not_submitted"
+  "submission_status": "submitted_dual_arch_status_0"
 }
