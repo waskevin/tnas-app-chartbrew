@@ -44,7 +44,6 @@ Compose 已按官方 PostgreSQL 示例拆分为 `chartbrew`、`db` 和 `redis` �
 - 镜像：https://hub.docker.com/r/razvanilin/chartbrew
 - 官方 Compose：https://github.com/chartbrew/chartbrew/blob/master/docker-compose-postgres.yml
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
